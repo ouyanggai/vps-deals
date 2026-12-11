@@ -86,9 +86,9 @@ function renderPlans() {
     const price = monthlyEffective(plan);
     const region = esc(plan.region);
     const providerClass = slug(plan.provider);
-    const ipLabel = plan.includedIpv4 > 0 ? '<strong>' + plan.includedIpv4 + '</strong> 个' : '<strong>按需</strong>';
-    const ipExtra = plan.maxAdditionalIpv4 > 0 ? '<small>可加 ' + plan.maxAdditionalIpv4 + ' 个</small>' : (plan.maxAdditionalIpv4 === 0 ? '<small>仅 1 个</small>' : '<small>额外 IP 未核验</small>');
-    const traffic = plan.transferTB == null ? "未注明 / 不限" : (Number(plan.transferTB) >= 1 ? Number(plan.transferTB).toLocaleString("en-US") + " TB" : (Number(plan.transferTB) * 1024).toFixed(0) + " GB");
+    const ipLabel = plan.includedIpv4 > 0 ? '<strong>' + plan.includedIpv4 + '</strong> 个' : (Number(plan.firstIpv4Fee || 0) > 0 ? '<strong>' + money(plan.firstIpv4Fee) + '/月</strong>' : '<strong>按需</strong>');
+    const ipExtra = plan.maxAdditionalIpv4 > 0 ? '<small>可加 ' + plan.maxAdditionalIpv4 + ' 个</small>' : (plan.maxAdditionalIpv4 === 0 ? '<small>仅 1 个</small>' : (Number(plan.firstIpv4Fee || 0) > 0 ? '<small>首个 IP 另计</small>' : '<small>额外 IP 未核验</small>'));
+    const traffic = plan.transferLabel || (plan.transferTB == null ? "未注明 / 不限" : (Number(plan.transferTB) >= 1 ? Number(plan.transferTB).toLocaleString("en-US") + " TB" : (Number(plan.transferTB) * 1024).toFixed(0) + " GB"));
     const speed = plan.bandwidthMbps ? '<small>' + (plan.bandwidthMbps >= 1000 ? (plan.bandwidthMbps / 1000) + ' Gbps' : plan.bandwidthMbps + ' Mbps') + '</small>' : "";
     const priceExtra = Number(plan.firstIpv4Fee || 0) > 0 ? '<small class="price-extra">含 IPv4 后</small>' : '<small>' + (plan.billing === "year" ? "年付折算 · " + billingText(plan) : billingText(plan)) + '</small>';
     const badge = plan.priceType === "地区起价" || plan.priceType === "官网起价" ? '<small class="price-extra">' + esc(plan.priceType) + '</small>' : priceExtra;
@@ -159,27 +159,33 @@ function renderCalculator() {
   updateCalculatorSummary();
 }
 function updateCalculatorSummary() {
-  let total = 0, nodeCount = 0, ipCount = 0;
+  let total = 0, nodeCount = 0, ipCount = 0, pendingRows = 0;
   $$(".calc-row").forEach((element) => {
     const plan = findPlan($("[data-calc-plan]", element).value);
     if (!plan) return;
     const qty = Math.max(1, Number($("[data-calc-qty]", element).value || 1));
     const ips = Math.max(0, Number($("[data-calc-ips]", element).value || 0));
-    const extraFee = Math.max(0, Number($("[data-calc-extra]", element).value || 0));
+    const extraRaw = $("[data-calc-extra]", element).value.trim();
+    const extraFeeKnown = extraRaw !== "";
+    const extraFee = extraFeeKnown ? Math.max(0, Number(extraRaw)) : 0;
     const firstFee = ips > 0 ? Number(plan.firstIpv4Fee || 0) : 0;
     const extraCount = Math.max(0, ips - Number(plan.includedIpv4 || 0));
-    const perNode = monthlyBase(plan) + firstFee + extraCount * extraFee;
+    const hasUnknownFee = extraCount > 0 && !extraFeeKnown;
+    const perNode = monthlyBase(plan) + firstFee + (hasUnknownFee ? 0 : extraCount * extraFee);
     const rowTotal = perNode * qty;
     total += rowTotal;
     nodeCount += qty;
     ipCount += qty * ips;
-    $(".calc-row-cost", element).textContent = money(rowTotal);
+    if (hasUnknownFee) pendingRows += 1;
+    $(".calc-row-cost", element).textContent = hasUnknownFee ? "待补 IP 价格" : money(rowTotal);
   });
-  $("#calcMonthly").textContent = money(total);
-  $("#calcAnnual").textContent = money(total * 12);
+  const prefix = pendingRows ? "≥ " : "";
+  $("#calcMonthly").textContent = prefix + money(total);
+  $("#calcAnnual").textContent = prefix + money(total * 12);
   $("#calcNodes").textContent = nodeCount + " 台";
   $("#calcIps").textContent = ipCount + " 个";
-  $("#calcPerIp").textContent = ipCount ? money(total / ipCount) : "$—";
+  $("#calcPerIp").textContent = ipCount ? prefix + money(total / ipCount) : "$—";
+  $("#calcPending").textContent = pendingRows ? pendingRows + " 组待核价" : "已完整计价";
 }
 function renderSources() {
   const providers = [];
@@ -267,7 +273,7 @@ function bindEvents() {
     if (remove) { compared = compared.filter((id) => id !== remove.dataset.removeCompare); renderAll(); }
   });
   $("#addCalcRow").addEventListener("click", () => {
-    calculatorRows.push({planId:plans[0]?.id,qty:1,ips:1,extraFee:0});
+    calculatorRows.push({planId:plans[0]?.id,qty:1,ips:1,extraFee:""});
     renderCalculator();
   });
   $("#calcRows").addEventListener("input", updateCalculatorSummary);
@@ -279,11 +285,11 @@ function bindEvents() {
     if (!remove) return;
     const index = Number(remove.closest(".calc-row").dataset.row);
     calculatorRows.splice(index,1);
-    if (!calculatorRows.length) calculatorRows.push({planId:plans[0]?.id,qty:1,ips:1,extraFee:0});
+    if (!calculatorRows.length) calculatorRows.push({planId:plans[0]?.id,qty:1,ips:1,extraFee:""});
     renderCalculator();
   });
   $("#copyEstimate").addEventListener("click", async () => {
-    const lines = ["VPS Deals 成本估算", "月成本: " + $("#calcMonthly").textContent, "节点数量: " + $("#calcNodes").textContent, "IPv4 总数: " + $("#calcIps").textContent, "平均每个 IPv4: " + $("#calcPerIp").textContent, "12 个月折算: " + $("#calcAnnual").textContent];
+    const lines = ["VPS Deals 成本估算", "月成本: " + $("#calcMonthly").textContent, "节点数量: " + $("#calcNodes").textContent, "IPv4 总数: " + $("#calcIps").textContent, "额外 IPv4: " + $("#calcPending").textContent, "平均每个 IPv4: " + $("#calcPerIp").textContent, "12 个月折算: " + $("#calcAnnual").textContent];
     try { await navigator.clipboard.writeText(lines.join("\n")); $("#copyEstimate").textContent = "已复制 ✓"; setTimeout(() => $("#copyEstimate").textContent = "复制成本明细 ↗",1800); }
     catch { alert(lines.join("\n")); }
   });
@@ -351,7 +357,7 @@ function bindEvents() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   await loadPlans();
-  calculatorRows = [{planId:plans.find((p) => p.id === "racknerd-2g")?.id || plans[0]?.id,qty:10,ips:1,extraFee:0}];
+  calculatorRows = [{planId:plans.find((p) => p.id === "racknerd-2g")?.id || plans[0]?.id,qty:10,ips:1,extraFee:""}];
   renderCalculator();
   bindEvents();
 });
