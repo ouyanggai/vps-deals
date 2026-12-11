@@ -147,7 +147,7 @@ function renderCalculator() {
       '<select class="calc-plan-select" data-calc-plan aria-label="选择套餐">' + options + '</select>' +
       '<input class="calc-input" data-calc-qty type="number" min="1" step="1" value="' + esc(row.qty) + '" aria-label="节点数量">' +
       '<input class="calc-input" data-calc-ips type="number" min="0" step="1" value="' + esc(row.ips) + '" aria-label="每台 IPv4 数量">' +
-      '<input class="calc-input" data-calc-extra type="number" min="0" step="0.01" value="' + esc(row.extraFee) + '" aria-label="额外 IPv4 月费">' +
+      '<input class="calc-input" data-calc-extra type="number" min="0" step="0.01" value="' + esc(row.extraFee !== "" ? row.extraFee : (plan.extraIpv4Monthly ?? "")) + '" placeholder="待补价" aria-label="额外 IPv4 月费">' +
       '<strong class="calc-row-cost">' + money(monthlyEffective(plan) * Number(row.qty || 1)) + '</strong>' +
       '<button class="remove-row" data-remove-row aria-label="删除组合">×</button>' +
       '</div>';
@@ -159,7 +159,7 @@ function renderCalculator() {
   updateCalculatorSummary();
 }
 function updateCalculatorSummary() {
-  let total = 0, nodeCount = 0, ipCount = 0, pendingRows = 0;
+  let total = 0, nodeCount = 0, ipCount = 0, pendingRows = 0, unsupportedRows = 0;
   $$(".calc-row").forEach((element) => {
     const plan = findPlan($("[data-calc-plan]", element).value);
     if (!plan) return;
@@ -169,23 +169,26 @@ function updateCalculatorSummary() {
     const extraFeeKnown = extraRaw !== "";
     const extraFee = extraFeeKnown ? Math.max(0, Number(extraRaw)) : 0;
     const firstFee = ips > 0 ? Number(plan.firstIpv4Fee || 0) : 0;
-    const extraCount = Math.max(0, ips - Number(plan.includedIpv4 || 0));
+    const firstIpv4Covered = Number(plan.includedIpv4 || 0) + (Number(plan.firstIpv4Fee || 0) > 0 ? 1 : 0);
+    const extraCount = Math.max(0, ips - firstIpv4Covered);
+    const unsupported = plan.maxAdditionalIpv4 === 0 && extraCount > 0;
     const hasUnknownFee = extraCount > 0 && !extraFeeKnown;
-    const perNode = monthlyBase(plan) + firstFee + (hasUnknownFee ? 0 : extraCount * extraFee);
+    const perNode = monthlyBase(plan) + firstFee + (hasUnknownFee || unsupported ? 0 : extraCount * extraFee);
     const rowTotal = perNode * qty;
     total += rowTotal;
     nodeCount += qty;
     ipCount += qty * ips;
     if (hasUnknownFee) pendingRows += 1;
-    $(".calc-row-cost", element).textContent = hasUnknownFee ? "待补 IP 价格" : money(rowTotal);
+    if (unsupported) unsupportedRows += 1;
+    $(".calc-row-cost", element).textContent = unsupported ? "不支持多 IP" : (hasUnknownFee ? "待补 IP 价格" : money(rowTotal));
   });
   const prefix = pendingRows ? "≥ " : "";
-  $("#calcMonthly").textContent = prefix + money(total);
-  $("#calcAnnual").textContent = prefix + money(total * 12);
+  $("#calcMonthly").textContent = unsupportedRows ? "组合无效" : prefix + money(total);
+  $("#calcAnnual").textContent = unsupportedRows ? "组合无效" : prefix + money(total * 12);
   $("#calcNodes").textContent = nodeCount + " 台";
   $("#calcIps").textContent = ipCount + " 个";
-  $("#calcPerIp").textContent = ipCount ? prefix + money(total / ipCount) : "$—";
-  $("#calcPending").textContent = pendingRows ? pendingRows + " 组待核价" : "已完整计价";
+  $("#calcPerIp").textContent = unsupportedRows ? "—" : (ipCount ? prefix + money(total / ipCount) : "$—");
+  $("#calcPending").textContent = unsupportedRows ? unsupportedRows + " 组不支持多 IP" : (pendingRows ? pendingRows + " 组待核价" : "已完整计价");
 }
 function renderSources() {
   const providers = [];
@@ -278,7 +281,12 @@ function bindEvents() {
   });
   $("#calcRows").addEventListener("input", updateCalculatorSummary);
   $("#calcRows").addEventListener("change", (event) => {
-    if (event.target.matches("[data-calc-plan]")) updateCalculatorSummary();
+    if (event.target.matches("[data-calc-plan]")) {
+      const selectedPlan = findPlan(event.target.value);
+      const row = event.target.closest(".calc-row");
+      $("[data-calc-extra]", row).value = selectedPlan?.extraIpv4Monthly ?? "";
+      updateCalculatorSummary();
+    }
   });
   $("#calcRows").addEventListener("click", (event) => {
     const remove = event.target.closest("[data-remove-row]");

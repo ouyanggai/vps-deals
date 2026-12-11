@@ -319,11 +319,12 @@
     "architecture": "x86_64",
     "virtualization": "KVM",
     "priceType": "标准月价",
-    "priceNote": "基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。区域价格和可售状态请下单前确认。",
+    "priceNote": "基础价格不含 VAT 与主 IPv4；主 IPv4 $0.60 / 月，Cloud Floating IPv4 $3.50 / 月。区域价格和可售状态请下单前确认。",
     "sourceUrl": "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/",
     "sourceName": "Hetzner 官方价格调整说明",
     "checkedAt": "2026-12-11",
-    "transferLabel": "官网需确认"
+    "transferLabel": "官网需确认",
+    "extraIpv4Monthly": 3.5
   },
   {
     "id": "hetzner-cax11",
@@ -347,11 +348,12 @@
     "architecture": "ARM64",
     "virtualization": "KVM",
     "priceType": "标准月价",
-    "priceNote": "基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。注意 ARM64 软件兼容性。",
+    "priceNote": "基础价格不含 VAT 与主 IPv4；主 IPv4 $0.60 / 月，Cloud Floating IPv4 $3.50 / 月。区域价格和可售状态请下单前确认。",
     "sourceUrl": "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/",
     "sourceName": "Hetzner 官方价格调整说明",
     "checkedAt": "2026-12-11",
-    "transferLabel": "官网需确认"
+    "transferLabel": "官网需确认",
+    "extraIpv4Monthly": 3.5
   },
   {
     "id": "hetzner-cx33",
@@ -375,11 +377,12 @@
     "architecture": "x86_64",
     "virtualization": "KVM",
     "priceType": "标准月价",
-    "priceNote": "基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。区域价格和可售状态请下单前确认。",
+    "priceNote": "基础价格不含 VAT 与主 IPv4；主 IPv4 $0.60 / 月，Cloud Floating IPv4 $3.50 / 月。区域价格和可售状态请下单前确认。",
     "sourceUrl": "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/",
     "sourceName": "Hetzner 官方价格调整说明",
     "checkedAt": "2026-12-11",
-    "transferLabel": "官网需确认"
+    "transferLabel": "官网需确认",
+    "extraIpv4Monthly": 3.5
   },
   {
     "id": "do-basic-1g",
