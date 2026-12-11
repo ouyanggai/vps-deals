@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d34">
+  <meta name="description" content="VPS Deals 全球 VPS 套餐比较、IPv4 成本核算与节点采购预算工具。">
+  <title>VPS Deals · 全球节点情报站</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="VPS Deals 首页">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>VPS<span>DEALS</span></strong><small>NODE INTELLIGENCE</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="active" href="#market">套餐市场</a>
+        <a href="#compareSection">套餐对比</a>
+        <a href="#calculator">成本计算</a>
+        <a href="#sources">数据来源</a>
+      </nav>
+      <div class="top-actions">
+        <span class="sync-status"><i></i><span>价格核验 <b>2026.12.11</b></span></span>
+        <button class="button button-dark button-small" id="manageBtn"><span class="button-icon">＋</span> 管理数据</button>
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="展开导航">☰</button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> GLOBAL VPS PRICE INTELLIGENCE</div>
+          <h1>全球 VPS 套餐，<br><em>一页看清。</em></h1>
+          <p>价格、机房、配置、IPv4 成本和多节点预算。把十几个商家页面，变成一张可筛选、可比较的采购清单。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#market">浏览全部套餐 <span>↗</span></a>
+            <a class="hero-link" href="#calculator">直接计算节点成本 <span>→</span></a>
+          </div>
+          <div class="hero-footnote"><span class="mini-check">✓</span> 官方来源链接 · 明确标记核验时间 · 支持自定义套餐</div>
+        </div>
+        <div class="hero-feature">
+          <div class="feature-topline"><span>本期关注</span><span class="live-dot">● PRICE WATCH</span></div>
+          <div class="feature-provider"><span class="provider-monogram rn">R</span><div><strong>RackNerd</strong><small>2 GB KVM · 年付优惠</small></div><span class="feature-tag">高流量</span></div>
+          <div class="feature-price"><strong>$3.00</strong><span>/ 月均</span></div>
+          <div class="feature-detail"><span>年付 $35.99</span><span>2 vCPU</span><span>5 TB 流量</span><span>1 IPv4</span></div>
+          <div class="feature-divider"></div>
+          <div class="feature-bottom"><span>适合低成本多节点部署</span><a href="https://www.racknerd.com/specials/" target="_blank" rel="noreferrer">查看商家 ↗</a></div>
+          <div class="feature-orbit orbit-one"></div><div class="feature-orbit orbit-two"></div>
+        </div>
+        <div class="hero-index"><span>01</span><span class="index-line"></span><span>COMPARE · CALCULATE · DECIDE</span></div>
+      </section>
+
+      <section class="metrics" aria-label="套餐概览">
+        <div class="metric-card"><span class="metric-label">已收录套餐</span><strong id="metricPlans">23</strong><small>来自多个 VPS 服务商</small></div>
+        <div class="metric-card"><span class="metric-label">服务商</span><strong id="metricProviders">6</strong><small>覆盖全球主要区域</small></div>
+        <div class="metric-card"><span class="metric-label">最低月均价格</span><strong id="metricLowest">$1.83</strong><small>按年付优惠折算，不含税</small></div>
+        <div class="metric-card metric-note"><span class="metric-label">采购提醒</span><strong>先算 IP</strong><small>多 IPv4 场景，不能只看 VPS 标价</small></div>
+      </section>
+
+      <section class="content-section market-section" id="market">
+        <div class="section-heading">
+          <div><div class="section-kicker">01 / PLAN CATALOG</div><h2>套餐市场</h2><p>把价格和网络资源放在一起比较。点击套餐可加入横向对比。</p></div>
+          <div class="heading-actions">
+            <button class="button button-quiet" id="favoritesToggle">♡ 我的收藏 <span id="favoriteCount">0</span></button>
+            <button class="button button-outline" id="exportBtn">↓ 导出数据</button>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索商家、套餐、机房或配置…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <label class="filter-field"><span>区域</span><select id="regionFilter"><option value="">全部区域</option><option value="北美">北美</option><option value="欧洲">欧洲</option><option value="亚洲">亚洲</option><option value="全球">全球 / 多地区</option></select></label>
+          <label class="filter-field"><span>付费方式</span><select id="billingFilter"><option value="">全部</option><option value="year">年付优惠</option><option value="month">月付 / 按量</option></select></label>
+          <label class="filter-field"><span>IPv4 能力</span><select id="ipFilter"><option value="">不限</option><option value="multi">支持额外 IPv4</option><option value="single">单实例仅 1 个</option></select></label>
+          <label class="filter-field sort-field"><span>排序</span><select id="sortFilter"><option value="price">月均价格从低到高</option><option value="ram">内存从高到低</option><option value="cpu">vCPU 从高到低</option><option value="traffic">流量从高到低</option></select></label>
+        </div>
+        <div class="results-bar"><span id="resultCount">显示全部套餐</span><span><i class="source-dot"></i> 价格均有来源，起价 / 促销价会单独标注</span></div>
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="plans-table">
+              <thead><tr><th>服务商 / 套餐</th><th>机房区域</th><th>计算与存储</th><th>月流量</th><th>IPv4</th><th>月均成本</th><th>对比</th><th></th></tr></thead>
+              <tbody id="plansBody"><tr><td colspan="8" class="loading-cell">正在读取套餐目录…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span>价格单位：USD · 不含税，除非来源另有说明</span><span>套餐可售性、地区库存及续费价格以商家结算页为准</span></div>
+        </div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><strong>没有找到匹配的套餐</strong><p>试试减少筛选条件，或换一个关键词。</p><button class="button button-outline" id="clearFilters">清除筛选</button></div>
+      </section>
+
+      <section class="compare-section" id="compareSection" hidden>
+        <div class="section-heading compact-heading">
+          <div><div class="section-kicker">02 / SIDE BY SIDE</div><h2>横向对比 <span class="count-chip" id="compareCount">0 / 4</span></h2><p>同一屏比较资源、网络和真实月均成本。</p></div>
+          <div class="heading-actions"><button class="button button-quiet" id="clearCompare">清空选择</button></div>
+        </div>
+        <div class="compare-shell" id="compareTable"></div>
+      </section>
+
+      <section class="content-section calculator-section" id="calculator">
+        <div class="section-heading">
+          <div><div class="section-kicker">03 / COST PLANNER</div><h2>节点成本计算器</h2><p>按实际节点数量和每台 IPv4 数量核算，避免只看单台 VPS 的低价。</p></div>
+          <div class="calculator-caption"><span class="calculator-icon">∑</span><span><b>适合多地区、多客户节点采购</b><small>支持混合商家与不同规格</small></span></div>
+        </div>
+        <div class="calculator-shell">
+          <div class="calc-main">
+            <div class="calc-table-head"><span>节点组合</span><span>数量</span><span>每台 IPv4</span><span>额外 IP 月费 / 个</span><span>月成本</span><span></span></div>
+            <div id="calcRows"></div>
+            <button class="add-row-button" id="addCalcRow">＋ 添加一个节点组合</button>
+            <div class="calc-note"><span>ⓘ</span> 商家未公开额外 IPv4 价格时，请手动填写。系统不会把未知费用当成免费。</div>
+          </div>
+          <aside class="calc-summary">
+            <div class="summary-top"><span>ESTIMATED MONTHLY COST</span><span class="summary-icon">↗</span></div>
+            <div class="summary-total" id="calcMonthly">$0.00</div>
+            <div class="summary-sub">预计每月支出 · USD</div>
+            <div class="summary-divider"></div>
+            <div class="summary-line"><span>节点数量</span><b id="calcNodes">0 台</b></div>
+            <div class="summary-line"><span>IPv4 总数</span><b id="calcIps">0 个</b></div>
+            <div class="summary-line"><span>平均每个 IPv4</span><b id="calcPerIp">$—</b></div>
+            <div class="summary-line"><span>12 个月折算</span><b id="calcAnnual">$0.00</b></div>
+            <button class="button button-primary summary-button" id="copyEstimate">复制成本明细 ↗</button>
+            <small class="summary-disclaimer">估算值，不含税费、汇率波动、备份及超额流量等未计费用。</small>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-section source-section" id="sources">
+        <div class="section-heading">
+          <div><div class="section-kicker">04 / DATA PROVENANCE</div><h2>数据来源与核验</h2><p>每个套餐都保留官方入口。价格是采集时的公开报价，不代表库存承诺。</p></div>
+          <button class="button button-outline" id="manageSourcesBtn">维护套餐数据 ↗</button>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+        <div class="data-policy"><div class="policy-mark">i</div><div><strong>价格准确性说明</strong><p>年付促销、地区起价和按量计费不是同一种价格。本目录会明确标出计费周期、首个 IPv4 是否另收费以及数据核验日期。暂不对动态结算页做不可靠的自动抓取；后续更新以官方页面核验为准。自定义修改保存在当前浏览器，可导出 JSON 备份。</p></div></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>VPS<span>DEALS</span></strong><small>NODE INTELLIGENCE</small></span></a><span>Made for smarter infrastructure decisions.</span><span>© 2026 VPS Deals</span></footer>
+  </div>
+
+  <div class="compare-dock" id="compareDock" hidden><div><b id="dockCount">0</b><span>个套餐已加入对比</span><small id="dockNames"></small></div><div class="dock-actions"><button class="button button-quiet" id="dockClear">清空</button><button class="button button-primary" id="openCompare">开始对比 <span>→</span></button></div></div>
+
+  <div class="modal-backdrop" id="manageModal" hidden>
+    <section class="manage-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="section-kicker">DATA WORKSPACE</div><h2 id="modalTitle">套餐数据管理</h2><p>维护自定义套餐，或导入 / 导出目录 JSON。</p></div><button class="modal-close" id="closeModal" aria-label="关闭">×</button></div>
+      <div class="modal-toolbar"><button class="button button-outline" id="modalExport">↓ 导出当前目录</button><label class="button button-outline file-button">↑ 导入 JSON<input id="importFile" type="file" accept=".json,application/json"></label><button class="button button-quiet danger-text" id="resetData">恢复初始目录</button></div>
+      <form id="planForm" class="plan-form">
+        <div class="form-heading"><strong>添加自定义套餐</strong><span>新增内容仅保存在当前浏览器</span></div>
+        <div class="form-grid">
+          <label>服务商<input name="provider" required placeholder="例如：LightNode"></label>
+          <label>套餐名称<input name="plan" required placeholder="例如：Tokyo 2GB"></label>
+          <label>机房 / 区域<input name="region" required placeholder="例如：东京 / 亚洲"></label>
+          <label>区域分类<select name="regionGroup"><option>亚洲</option><option>北美</option><option>欧洲</option><option>全球</option></select></label>
+          <label>标价（USD）<input name="price" type="number" min="0.01" step="0.01" required></label>
+          <label>计费周期<select name="billing"><option value="month">月付</option><option value="year">年付</option></select></label>
+          <label>vCPU<input name="vcpu" type="number" min="0" step="1" value="1" required></label>
+          <label>内存（GB）<input name="ramGB" type="number" min="0" step="0.5" value="1" required></label>
+          <label>存储（GB）<input name="storageGB" type="number" min="0" step="1" value="20" required></label>
+          <label>月流量（TB）<input name="transferTB" type="number" min="0" step="0.1" placeholder="留空表示未注明"></label>
+          <label>包含 IPv4 数量<input name="includedIpv4" type="number" min="0" step="1" value="1"></label>
+          <label>首个 IPv4 月费（USD）<input name="firstIpv4Fee" type="number" min="0" step="0.01" value="0"></label>
+          <label class="form-wide">官方来源链接<input name="sourceUrl" type="url" placeholder="https://..."></label>
+        </div>
+        <div class="modal-footer"><span id="formMessage" role="status"></span><button class="button button-primary" type="submit">保存自定义套餐 <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

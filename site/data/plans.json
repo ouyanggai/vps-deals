@@ -1,0 +1,71 @@
+[
+  {
+    "id":"racknerd-1g","provider":"RackNerd","plan":"1 GB KVM VPS","region":"美国多机房","regionGroup":"北美","price":21.99,"billing":"year","currency":"USD","vcpu":1,"ramGB":1,"storageGB":20,"storageType":"SSD","transferTB":3,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 已包含；额外 IP 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"促销年付","priceNote":"年付优惠价；续费价格、库存及具体机房以订单页为准。","sourceUrl":"https://www.racknerd.com/specials/","sourceName":"RackNerd VPS Specials","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"racknerd-2g","provider":"RackNerd","plan":"2 GB KVM VPS","region":"美国多机房","regionGroup":"北美","price":35.99,"billing":"year","currency":"USD","vcpu":2,"ramGB":2,"storageGB":35,"storageType":"SSD","transferTB":5,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 已包含；额外 IP 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"促销年付","priceNote":"年付优惠价；续费价格、库存及具体机房以订单页为准。","sourceUrl":"https://www.racknerd.com/specials/","sourceName":"RackNerd VPS Specials","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"racknerd-4g","provider":"RackNerd","plan":"4 GB KVM VPS","region":"美国多机房","regionGroup":"北美","price":59.99,"billing":"year","currency":"USD","vcpu":3,"ramGB":4,"storageGB":60,"storageType":"SSD","transferTB":7,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 已包含；额外 IP 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"促销年付","priceNote":"年付优惠价；续费价格、库存及具体机房以订单页为准。","sourceUrl":"https://www.racknerd.com/specials/","sourceName":"RackNerd VPS Specials","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"racknerd-6g","provider":"RackNerd","plan":"6 GB KVM VPS","region":"美国多机房","regionGroup":"北美","price":89.99,"billing":"year","currency":"USD","vcpu":6,"ramGB":6,"storageGB":100,"storageType":"SSD","transferTB":12,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 已包含；额外 IP 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"促销年付","priceNote":"年付优惠价；续费价格、库存及具体机房以订单页为准。","sourceUrl":"https://www.racknerd.com/specials/","sourceName":"RackNerd VPS Specials","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"racknerd-8g","provider":"RackNerd","plan":"8 GB KVM VPS","region":"美国多机房","regionGroup":"北美","price":119.99,"billing":"year","currency":"USD","vcpu":7,"ramGB":8,"storageGB":150,"storageType":"SSD","transferTB":20,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 已包含；额外 IP 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"促销年付","priceNote":"年付优惠价；续费价格、库存及具体机房以订单页为准。","sourceUrl":"https://www.racknerd.com/specials/","sourceName":"RackNerd VPS Specials","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"cloudcone-1","provider":"CloudCone","plan":"SSD VPS 1","region":"美国","regionGroup":"北美","price":28,"billing":"year","currency":"USD","vcpu":2,"ramGB":1,"storageGB":30,"storageType":"SSD","transferTB":4,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 + 3 个 IPv6；额外 IPv4 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"年付套餐","priceNote":"页面标价 $28 / 年；实际可用库存及机房以购买页为准。","sourceUrl":"https://cloudcone.com/vps/","sourceName":"CloudCone VPS","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"cloudcone-2","provider":"CloudCone","plan":"SSD VPS 2","region":"美国","regionGroup":"北美","price":46,"billing":"year","currency":"USD","vcpu":4,"ramGB":2,"storageGB":60,"storageType":"SSD","transferTB":7,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 + 3 个 IPv6；额外 IPv4 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"年付套餐","priceNote":"页面标价 $46 / 年；实际可用库存及机房以购买页为准。","sourceUrl":"https://cloudcone.com/vps/","sourceName":"CloudCone VPS","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"cloudcone-3","provider":"CloudCone","plan":"SSD VPS 3","region":"美国","regionGroup":"北美","price":69,"billing":"year","currency":"USD","vcpu":6,"ramGB":3,"storageGB":90,"storageType":"SSD","transferTB":8.5,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 + 3 个 IPv6；额外 IPv4 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"年付套餐","priceNote":"页面标价 $69 / 年；实际可用库存及机房以购买页为准。","sourceUrl":"https://cloudcone.com/vps/","sourceName":"CloudCone VPS","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"cloudcone-4","provider":"CloudCone","plan":"SSD VPS 4","region":"美国","regionGroup":"北美","price":92,"billing":"year","currency":"USD","vcpu":8,"ramGB":4,"storageGB":120,"storageType":"SSD","transferTB":10,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 + 3 个 IPv6；额外 IPv4 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"年付套餐","priceNote":"页面标价 $92 / 年；实际可用库存及机房以购买页为准。","sourceUrl":"https://cloudcone.com/vps/","sourceName":"CloudCone VPS","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"cloudcone-5","provider":"CloudCone","plan":"SSD VPS 5","region":"美国","regionGroup":"北美","price":174,"billing":"year","currency":"USD","vcpu":12,"ramGB":8,"storageGB":240,"storageType":"SSD","transferTB":15,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"1 个 IPv4 + 3 个 IPv6；额外 IPv4 价格未核验","architecture":"x86_64","virtualization":"KVM","priceType":"年付套餐","priceNote":"页面标价 $174 / 年；实际可用库存及机房以购买页为准。","sourceUrl":"https://cloudcone.com/vps/","sourceName":"CloudCone VPS","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"lightnode-2g","provider":"LightNode","plan":"NVMe 2 GB 起步配置","region":"40+ 全球机房","regionGroup":"全球","price":7.7,"billing":"month","currency":"USD","vcpu":1,"ramGB":2,"storageGB":50,"storageType":"NVMe","transferTB":2,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":0,"ipv4Policy":"单实例仅支持 1 个 IPv4；不支持多 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"地区起价","priceNote":"官网展示起价；价格随机房变化，按小时 / 月计费，具体区域请以控制台报价为准。","sourceUrl":"https://www.lightnode.com/en-us","sourceName":"LightNode 官方首页与 FAQ","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"hetzner-cx23","provider":"Hetzner","plan":"CX23","region":"德国 / 芬兰等","regionGroup":"欧洲","price":6.49,"billing":"month","currency":"USD","vcpu":2,"ramGB":4,"storageGB":40,"storageType":"NVMe","transferTB":null,"bandwidthMbps":null,"includedIpv4":0,"firstIpv4Fee":0.6,"maxAdditionalIpv4":null,"ipv4Policy":"主 IPv4 另收 $0.60 / 月；基础套餐价不含 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。区域价格和可售状态请下单前确认。","sourceUrl":"https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/","sourceName":"Hetzner 官方价格调整说明","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"hetzner-cax11","provider":"Hetzner","plan":"CAX11 · ARM","region":"德国 / 芬兰等","regionGroup":"欧洲","price":6.99,"billing":"month","currency":"USD","vcpu":2,"ramGB":4,"storageGB":40,"storageType":"NVMe","transferTB":null,"bandwidthMbps":null,"includedIpv4":0,"firstIpv4Fee":0.6,"maxAdditionalIpv4":null,"ipv4Policy":"主 IPv4 另收 $0.60 / 月；ARM64 架构","architecture":"ARM64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。注意 ARM64 软件兼容性。","sourceUrl":"https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/","sourceName":"Hetzner 官方价格调整说明","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"hetzner-cx33","provider":"Hetzner","plan":"CX33","region":"德国 / 芬兰等","regionGroup":"欧洲","price":9.99,"billing":"month","currency":"USD","vcpu":4,"ramGB":8,"storageGB":80,"storageType":"NVMe","transferTB":null,"bandwidthMbps":null,"includedIpv4":0,"firstIpv4Fee":0.6,"maxAdditionalIpv4":null,"ipv4Policy":"主 IPv4 另收 $0.60 / 月；基础套餐价不含 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础价格不含 VAT 与 IPv4；计算器会把首个 IPv4 的 $0.60 / 月计入。区域价格和可售状态请下单前确认。","sourceUrl":"https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/","sourceName":"Hetzner 官方价格调整说明","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-1g","provider":"DigitalOcean","plan":"Basic · 1 GB","region":"全球多机房","regionGroup":"全球","price":6,"billing":"month","currency":"USD","vcpu":1,"ramGB":1,"storageGB":25,"storageType":"SSD","transferTB":1,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础型套餐；超额流量、备份和其他附加服务可能另收费。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-2g","provider":"DigitalOcean","plan":"Basic · 2 GB","region":"全球多机房","regionGroup":"全球","price":12,"billing":"month","currency":"USD","vcpu":1,"ramGB":2,"storageGB":50,"storageType":"SSD","transferTB":2,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础型套餐；超额流量、备份和其他附加服务可能另收费。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-2c2g","provider":"DigitalOcean","plan":"Basic · 2 vCPU / 2 GB","region":"全球多机房","regionGroup":"全球","price":18,"billing":"month","currency":"USD","vcpu":2,"ramGB":2,"storageGB":60,"storageType":"SSD","transferTB":3,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础型套餐；超额流量、备份和其他附加服务可能另收费。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-4g","provider":"DigitalOcean","plan":"Basic · 4 GB","region":"全球多机房","regionGroup":"全球","price":24,"billing":"month","currency":"USD","vcpu":2,"ramGB":4,"storageGB":80,"storageType":"SSD","transferTB":4,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础型套餐；超额流量、备份和其他附加服务可能另收费。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-8g","provider":"DigitalOcean","plan":"Basic · 8 GB","region":"全球多机房","regionGroup":"全球","price":48,"billing":"month","currency":"USD","vcpu":4,"ramGB":8,"storageGB":160,"storageType":"SSD","transferTB":5,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"基础型套餐；超额流量、备份和其他附加服务可能另收费。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"do-basic-512m","provider":"DigitalOcean","plan":"Basic · 512 MiB","region":"全球多机房","regionGroup":"全球","price":4,"billing":"month","currency":"USD","vcpu":1,"ramGB":0.5,"storageGB":10,"storageType":"SSD","transferTB":0.5,"bandwidthMbps":null,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":null,"ipv4Policy":"每台 Droplet 默认分配 1 个公共 IPv4","architecture":"x86_64","virtualization":"KVM","priceType":"标准月价","priceNote":"512 MiB 适合轻量测试；不建议作为通用生产节点配置。","sourceUrl":"https://www.digitalocean.com/pricing/droplets","sourceName":"DigitalOcean Droplet Pricing","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"ovh-vps1","provider":"OVHcloud","plan":"VPS-1 · 2027 系列","region":"多地区（按库存）","regionGroup":"全球","price":4.54,"billing":"month","currency":"USD","vcpu":2,"ramGB":4,"storageGB":40,"storageType":"NVMe","transferTB":null,"bandwidthMbps":500,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":16,"ipv4Policy":"含 1 个 IPv4；最多可添加 16 个额外 IP，附加价格需另行核验","architecture":"x86_64","virtualization":"KVM","priceType":"官网起价","priceNote":"美国官网起价，不含税；含每日备份。额外 IPv4 价格未录入，购买前确认。","sourceUrl":"https://us.ovhcloud.com/vps/","sourceName":"OVHcloud VPS 2027","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"ovh-vps2","provider":"OVHcloud","plan":"VPS-2 · 2027 系列","region":"多地区（按库存）","regionGroup":"全球","price":8.5,"billing":"month","currency":"USD","vcpu":4,"ramGB":8,"storageGB":75,"storageType":"NVMe","transferTB":null,"bandwidthMbps":1000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":16,"ipv4Policy":"含 1 个 IPv4；最多可添加 16 个额外 IP，附加价格需另行核验","architecture":"x86_64","virtualization":"KVM","priceType":"官网起价","priceNote":"美国官网起价，不含税；含每日备份。额外 IPv4 价格未录入，购买前确认。","sourceUrl":"https://us.ovhcloud.com/vps/","sourceName":"OVHcloud VPS 2027","checkedAt":"2026-12-11"
+  },
+  {
+    "id":"ovh-vps3","provider":"OVHcloud","plan":"VPS-3 · 2027 系列","region":"多地区（按库存）","regionGroup":"全球","price":12.32,"billing":"month","currency":"USD","vcpu":6,"ramGB":12,"storageGB":100,"storageType":"NVMe","transferTB":null,"bandwidthMbps":2000,"includedIpv4":1,"firstIpv4Fee":0,"maxAdditionalIpv4":16,"ipv4Policy":"含 1 个 IPv4；最多可添加 16 个额外 IP，附加价格需另行核验","architecture":"x86_64","virtualization":"KVM","priceType":"官网起价","priceNote":"美国官网起价，不含税；含每日备份。额外 IPv4 价格未录入，购买前确认。","sourceUrl":"https://us.ovhcloud.com/vps/","sourceName":"OVHcloud VPS 2027","checkedAt":"2026-12-11"
+  }
+]
