@@ -56,14 +56,14 @@
 
       <section class="metrics" aria-label="套餐概览">
         <div class="metric-card"><span class="metric-label">已收录套餐</span><strong id="metricPlans">23</strong><small>来自多个 VPS 服务商</small></div>
-        <div class="metric-card"><span class="metric-label">服务商</span><strong id="metricProviders">6</strong><small>覆盖全球主要区域</small></div>
-        <div class="metric-card"><span class="metric-label">最低月均价格</span><strong id="metricLowest">$1.83</strong><small>按年付优惠折算，不含税</small></div>
+        <div class="metric-card"><span class="metric-label">年付 ≤ $20 套餐</span><strong id="metricBudget">4</strong><small>按首年实付金额筛选</small></div>
+        <div class="metric-card"><span class="metric-label">最低年付实付</span><strong id="metricLowest">$12.00</strong><small>一次性支付总额 · USD</small></div>
         <div class="metric-card metric-note"><span class="metric-label">采购提醒</span><strong>先算 IP</strong><small>多 IPv4 场景，不能只看 VPS 标价</small></div>
       </section>
 
       <section class="content-section market-section" id="market">
         <div class="section-heading">
-          <div><div class="section-kicker">01 / PLAN CATALOG</div><h2>套餐市场</h2><p>把价格和网络资源放在一起比较。点击套餐可加入横向对比。</p></div>
+          <div><div class="section-kicker">01 / PLAN CATALOG</div><h2>套餐市场</h2><p>优先展示年付实付 ≤ $20 的低价 VPS。主价格显示一次性支付金额，月均仅作折算参考。点击套餐可加入横向对比。</p></div>
           <div class="heading-actions">
             <button class="button button-quiet" id="favoritesToggle">♡ 我的收藏 <span id="favoriteCount">0</span></button>
             <button class="button button-outline" id="exportBtn">↓ 导出数据</button>
@@ -73,19 +73,20 @@
         <div class="filter-panel">
           <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索商家、套餐、机房或配置…" autocomplete="off"><kbd>⌘ K</kbd></label>
           <label class="filter-field"><span>区域</span><select id="regionFilter"><option value="">全部区域</option><option value="北美">北美</option><option value="欧洲">欧洲</option><option value="亚洲">亚洲</option><option value="全球">全球 / 多地区</option></select></label>
+          <label class="filter-field"><span>年付总预算</span><select id="annualFilter"><option value="20" selected>≤ $20 / 年</option><option value="30">≤ $30 / 年</option><option value="50">≤ $50 / 年</option><option value="100">≤ $100 / 年</option><option value="">不限预算</option></select></label>
           <label class="filter-field"><span>付费方式</span><select id="billingFilter"><option value="">全部</option><option value="year">年付优惠</option><option value="month">月付 / 按量</option></select></label>
           <label class="filter-field"><span>IPv4 能力</span><select id="ipFilter"><option value="">不限</option><option value="multi">支持额外 IPv4</option><option value="single">单实例仅 1 个</option></select></label>
-          <label class="filter-field sort-field"><span>排序</span><select id="sortFilter"><option value="price">月均价格从低到高</option><option value="ram">内存从高到低</option><option value="cpu">vCPU 从高到低</option><option value="traffic">流量从高到低</option></select></label>
+          <label class="filter-field sort-field"><span>排序</span><select id="sortFilter"><option value="price">年付实付从低到高</option><option value="ram">内存从高到低</option><option value="cpu">vCPU 从高到低</option><option value="traffic">流量从高到低</option></select></label>
         </div>
         <div class="results-bar"><span id="resultCount">显示全部套餐</span><span><i class="source-dot"></i> 价格均有来源，起价 / 促销价会单独标注</span></div>
         <div class="table-shell">
           <div class="table-scroll">
             <table class="plans-table">
-              <thead><tr><th>服务商 / 套餐</th><th>机房区域</th><th>计算与存储</th><th>月流量</th><th>IPv4</th><th>月均成本</th><th>对比</th><th></th></tr></thead>
+              <thead><tr><th>服务商 / 套餐</th><th>机房区域</th><th>计算与存储</th><th>月流量</th><th>IPv4</th><th>首年实付 / 月均</th><th>对比</th><th></th></tr></thead>
               <tbody id="plansBody"><tr><td colspan="8" class="loading-cell">正在读取套餐目录…</td></tr></tbody>
             </table>
           </div>
-          <div class="table-footer"><span>价格单位：USD · 不含税，除非来源另有说明</span><span>套餐可售性、地区库存及续费价格以商家结算页为准</span></div>
+          <div class="table-footer"><span>价格单位：USD · 年付主价格为首期一次性实付金额，不含税</span><span>套餐可售性、地区库存及续费价格以商家结算页为准</span></div>
         </div>
         <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><strong>没有找到匹配的套餐</strong><p>试试减少筛选条件，或换一个关键词。</p><button class="button button-outline" id="clearFilters">清除筛选</button></div>
       </section>

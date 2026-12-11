@@ -13,6 +13,7 @@ let customId = 0;
 const money = (value) => "$" + Number(value || 0).toFixed(2);
 const monthlyBase = (plan) => plan.billing === "year" ? Number(plan.price) / 12 : Number(plan.price);
 const monthlyEffective = (plan) => monthlyBase(plan) + Number(plan.firstIpv4Fee || 0);
+const annualEffective = (plan) => monthlyEffective(plan) * 12;
 const billingText = (plan) => plan.billing === "year" ? "年付 $" + Number(plan.price).toFixed(2) + " / 年" : "月付 / 按量";
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const slug = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -23,9 +24,14 @@ async function loadPlans() {
     const response = await fetch("./data/plans.json", {cache:"no-store"});
     if (!response.ok) throw new Error("无法读取套餐数据");
     seedPlans = await response.json();
-    const saved = localStorage.getItem(STORAGE_KEY);
-    plans = saved ? JSON.parse(saved) : seedPlans.slice();
-    if (!Array.isArray(plans)) plans = seedPlans.slice();
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (Array.isArray(saved)) {
+      const savedById = new Map(saved.map((plan) => [plan.id, plan]));
+      const seedIds = new Set(seedPlans.map((plan) => plan.id));
+      plans = seedPlans.map((plan) => savedById.get(plan.id) || plan).concat(saved.filter((plan) => !seedIds.has(plan.id)));
+    } else {
+      plans = seedPlans.slice();
+    }
     favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]"));
     if (!plans.length) plans = seedPlans.slice();
     renderAll();
@@ -48,12 +54,14 @@ function getFilteredPlans() {
   const query = $("#searchInput").value.trim().toLowerCase();
   const region = $("#regionFilter").value;
   const billing = $("#billingFilter").value;
+  const annualLimit = $("#annualFilter").value;
   const ipFilter = $("#ipFilter").value;
   let list = plans.filter((plan) => {
     const searchable = [plan.provider, plan.plan, plan.region, plan.architecture, plan.virtualization].join(" ").toLowerCase();
     if (query && !searchable.includes(query)) return false;
     if (region && plan.regionGroup !== region) return false;
     if (billing && plan.billing !== billing) return false;
+    if (annualLimit !== "" && annualEffective(plan) > Number(annualLimit)) return false;
     if (ipFilter === "multi" && !(Number(plan.maxAdditionalIpv4) > 0)) return false;
     if (ipFilter === "single" && plan.maxAdditionalIpv4 !== 0) return false;
     if (showFavoritesOnly && !favorites.has(plan.id)) return false;
@@ -64,41 +72,46 @@ function getFilteredPlans() {
     if (sort === "ram") return Number(b.ramGB) - Number(a.ramGB);
     if (sort === "cpu") return Number(b.vcpu) - Number(a.vcpu);
     if (sort === "traffic") return (Number(b.transferTB) || 0) - (Number(a.transferTB) || 0);
-    return monthlyEffective(a) - monthlyEffective(b);
+    return annualEffective(a) - annualEffective(b);
   });
   return list;
 }
 
 function renderMetrics() {
   const providers = new Set(plans.map((plan) => plan.provider));
-  const lowest = plans.length ? Math.min(...plans.map(monthlyEffective)) : 0;
+  const lowest = plans.length ? Math.min(...plans.map(annualEffective)) : 0;
+  const lowBudgetCount = plans.filter((plan) => annualEffective(plan) <= 20).length;
   $("#metricPlans").textContent = plans.length;
-  $("#metricProviders").textContent = providers.size;
+  $("#metricBudget").textContent = lowBudgetCount;
   $("#metricLowest").textContent = money(lowest);
   $("#favoriteCount").textContent = favorites.size;
 }
 function renderPlans() {
   const list = getFilteredPlans();
-  $("#resultCount").textContent = "找到 " + list.length + " 个套餐";
+  const annualLimit = $("#annualFilter").value;
+  $("#resultCount").textContent = "找到 " + list.length + " 个套餐" + (annualLimit ? " · 年付总预算 ≤ $" + annualLimit : "");
   $("#emptyState").hidden = list.length !== 0;
   $(".table-shell").hidden = list.length === 0;
   $("#plansBody").innerHTML = list.map((plan) => {
-    const price = monthlyEffective(plan);
+    const monthly = monthlyEffective(plan);
+    const annual = annualEffective(plan);
     const region = esc(plan.region);
     const providerClass = slug(plan.provider);
     const ipLabel = plan.includedIpv4 > 0 ? '<strong>' + plan.includedIpv4 + '</strong> 个' : (Number(plan.firstIpv4Fee || 0) > 0 ? '<strong>' + money(plan.firstIpv4Fee) + '/月</strong>' : '<strong>按需</strong>');
     const ipExtra = plan.maxAdditionalIpv4 > 0 ? '<small>可加 ' + plan.maxAdditionalIpv4 + ' 个</small>' : (plan.maxAdditionalIpv4 === 0 ? '<small>仅 1 个</small>' : (Number(plan.firstIpv4Fee || 0) > 0 ? '<small>首个 IP 另计</small>' : '<small>额外 IP 未核验</small>'));
     const traffic = plan.transferLabel || (plan.transferTB == null ? "未注明 / 不限" : (Number(plan.transferTB) >= 1 ? Number(plan.transferTB).toLocaleString("en-US") + " TB" : (Number(plan.transferTB) * 1024).toFixed(0) + " GB"));
     const speed = plan.bandwidthMbps ? '<small>' + (plan.bandwidthMbps >= 1000 ? (plan.bandwidthMbps / 1000) + ' Gbps' : plan.bandwidthMbps + ' Mbps') + '</small>' : "";
-    const priceExtra = Number(plan.firstIpv4Fee || 0) > 0 ? '<small class="price-extra">含 IPv4 后</small>' : '<small>' + (plan.billing === "year" ? "年付折算 · " + billingText(plan) : billingText(plan)) + '</small>';
-    const badge = plan.priceType === "地区起价" || plan.priceType === "官网起价" ? '<small class="price-extra">' + esc(plan.priceType) + '</small>' : priceExtra;
+    const primaryPrice = plan.billing === "year" ? money(annual) + " / 年" : money(monthly) + " / 月";
+    const secondaryPrice = plan.billing === "year" ? "≈ " + money(monthly) + " / 月 · 年付" : "年化约 " + money(annual) + " / 年";
+    const availability = plan.availability ? '<small class="stock-note">' + esc(plan.availability) + '</small>' : '<small>' + esc(plan.priceType || billingText(plan)) + '</small>';
+    const lowTag = annual <= 20 ? '<small class="low-price-tag">低价年付</small>' : "";
     return '<tr>' +
       '<td><div class="plan-cell"><span class="provider-mark ' + providerClass + '">' + esc(initials(plan.provider)) + '</span><div><strong>' + esc(plan.provider) + '</strong><small>' + esc(plan.plan) + '</small></div></div></td>' +
       '<td><span class="region-pill">' + region + '</span></td>' +
       '<td><div class="specs"><span><b>' + esc(plan.vcpu) + '</b> vCPU</span><span><b>' + esc(plan.ramGB) + '</b> GB</span><span><b>' + esc(plan.storageGB) + '</b> GB ' + esc(plan.storageType || "SSD") + '</span></div></td>' +
       '<td><div class="traffic-cell">' + esc(traffic) + speed + '</div></td>' +
       '<td><div class="ip-cell">' + ipLabel + ipExtra + '</div></td>' +
-      '<td><div class="price-cell"><strong>' + money(price) + '</strong>' + badge + '</div></td>' +
+      '<td><div class="price-cell"><strong>' + primaryPrice + '</strong><small>' + secondaryPrice + '</small>' + lowTag + availability + '</div></td>' +
       '<td><button class="compare-toggle ' + (compared.includes(plan.id) ? "selected" : "") + '" data-compare="' + esc(plan.id) + '">' + (compared.includes(plan.id) ? "✓ 已加入" : "+ 对比") + '</button></td>' +
       '<td><div class="row-actions"><button class="icon-button ' + (favorites.has(plan.id) ? "favorited" : "") + '" data-favorite="' + esc(plan.id) + '" aria-label="收藏套餐">' + (favorites.has(plan.id) ? "★" : "☆") + '</button><a class="source-link" href="' + esc(plan.sourceUrl || "#") + '" target="_blank" rel="noreferrer" aria-label="打开套餐来源">↗</a></div></td>' +
       '</tr>';
@@ -118,7 +131,7 @@ function renderCompareTable() {
   }
   const rows = [
     ["服务商 / 套餐", (p) => "<strong>" + esc(p.provider) + "</strong><br>" + esc(p.plan)],
-    ["月均成本（含首个 IPv4）", (p) => "<strong>" + money(monthlyEffective(p)) + "</strong><br>" + esc(billingText(p))],
+    ["首年实付 / 月均（含首个 IPv4）", (p) => "<strong>" + money(annualEffective(p)) + " / 年</strong><br>≈ " + money(monthlyEffective(p)) + " / 月 · " + esc(billingText(p))],
     ["机房区域", (p) => esc(p.region)],
     ["vCPU / 内存", (p) => esc(p.vcpu) + " vCPU · " + esc(p.ramGB) + " GB"],
     ["存储", (p) => esc(p.storageGB) + " GB " + esc(p.storageType || "")],
@@ -126,6 +139,7 @@ function renderCompareTable() {
     ["网络端口", (p) => p.bandwidthMbps ? (p.bandwidthMbps >= 1000 ? (p.bandwidthMbps / 1000) + " Gbps" : p.bandwidthMbps + " Mbps") : "未注明"],
     ["IPv4", (p) => esc(p.ipv4Policy || (p.includedIpv4 + " 个"))],
     ["架构 / 虚拟化", (p) => esc(p.architecture || "未注明") + " · " + esc(p.virtualization || "未注明")],
+    ["库存提示", (p) => esc(p.availability || "未核验")],
     ["数据核验", (p) => esc(p.checkedAt || "未注明")],
     ["官方来源", (p) => '<a href="' + esc(p.sourceUrl || "#") + '" target="_blank" rel="noreferrer">打开来源 ↗</a>']
   ];
@@ -244,12 +258,13 @@ function resetFilters() {
   $("#billingFilter").value = "";
   $("#ipFilter").value = "";
   $("#sortFilter").value = "price";
+  $("#annualFilter").value = "20";
   showFavoritesOnly = false;
   $("#favoritesToggle").classList.remove("active-filter");
   renderPlans();
 }
 function bindEvents() {
-  ["searchInput","regionFilter","billingFilter","ipFilter","sortFilter"].forEach((id) => {
+  ["searchInput","regionFilter","annualFilter","billingFilter","ipFilter","sortFilter"].forEach((id) => {
     $("#" + id).addEventListener(id === "searchInput" ? "input" : "change", renderPlans);
   });
   $("#plansBody").addEventListener("click", (event) => {
